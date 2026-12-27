@@ -2,10 +2,10 @@
 "sources":{
 "bls":{
 "checked":"2026-12-27",
-"state":"needs_key",
-"problems":[
-"Set the BLS_API_KEY secret to turn this source on"
-]
+"state":"ok",
+"problems":[],
+"changed":"2026-12-27",
+"succeeded":"2026-12-27"
 },
 "bea":{
 "checked":"2026-12-27",
@@ -32,7 +32,7 @@
 "checked":"2026-12-27",
 "state":"needs_key",
 "problems":[
-"Set the NASS_API_KEY secret to turn this source on"
+"Set the NASS_API_KEY secret"
 ]
 }
 },
