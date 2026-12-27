@@ -1,0 +1,8 @@
+{
+  "title": "Nebraska Economy Dashboard",
+  "subtitle": "Jobs, output, housing and agriculture in Omaha and Nebraska",
+  "colors": {
+    "light": {"primary": "#257de0", "comparison": "#f47230"},
+    "dark": {"primary": "#338ced", "comparison": "#e76624"}
+  }
+}

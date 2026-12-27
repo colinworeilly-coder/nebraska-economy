@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebraska Economy Dashboard</title>
+<meta name="description" content="Current figures on jobs, output, income, housing and agriculture in Omaha and Nebraska.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1 id="title">Nebraska Economy Dashboard</h1>
+  <p id="subtitle"></p>
+</header>
+<div class="controls">
+  <fieldset id="view"><legend>Area</legend>
+    <button type="button" data-value="omaha">Omaha metro</button><button type="button" data-value="ne">Nebraska</button>
+  </fieldset>
+  <fieldset id="range"><legend>Period</legend>
+    <button type="button" data-value="5">5 years</button><button type="button" data-value="10">10 years</button><button type="button" data-value="99">Since 2010</button>
+  </fieldset>
+</div>
+<main id="main" aria-live="polite"><p>Loading figures…</p></main>
+<footer id="footer"></footer>
+<noscript>This dashboard needs JavaScript. Its figures are in the data folder of its GitHub repository.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
