@@ -45,6 +45,15 @@ class Parsing(unittest.TestCase):
                        ' "31000",Nebraska,4,T1,1,...,d,u,1,(D),"5"\n"Note"\n')
         self.assertEqual(bea.read_table(raw.getvalue(), "T1", 2010), {("31000", "1"): {"2026-Q1": None, "2026-Q2": 5.0}})
 
+    def test_fisher_index(self):
+        # One county: just its real growth. Two: between the old-price and new-price answers.
+        one = bea.fisher_index([{"2017": 50.0, "2018": 55.0}], [{"2017": 60.0, "2018": 70.0}])
+        self.assertAlmostEqual(one["2018"], 110)
+        two = bea.fisher_index([{"2017": 10.0, "2018": 20.0}, {"2017": 10.0, "2018": 10.0}],
+                               [{"2017": 10.0, "2018": 10.0}, {"2017": 10.0, "2018": 10.0}])
+        self.assertAlmostEqual(two["2018"], (1.5 * (20 / 15)) ** .5 * 100, places=3)
+        self.assertIsNone(bea.fisher_index([{"2017": 1.0, "2018": None}], [{"2017": 1.0, "2018": 1.0}]))
+
     def test_census_row(self):
         row = "202611,31,2,4,Nebraska,330,330,99625,2,4,710,0,0,0,5,291,32762,235,235,70728,1,2,460"
         self.assertEqual(census.parse("Survey,FIPS\n \n" + row, "state"), {"31": {"single": 330, "multi": 295}})

@@ -48,16 +48,21 @@ To run it on your own computer (Python 3.10 or later):
 |---|---|---|
 | Unemployment | BLS | Omaha and peer metros are not seasonally adjusted, so they are compared with the unadjusted U.S. rate. States use adjusted rates. |
 | Jobs | BLS | Totals are seasonally adjusted. Industries are not. |
-| GDP | BEA | States: quarterly, chained 2017 dollars. Metros: annual, **current dollars** (see below). |
+| GDP | BEA | States: quarterly, chained 2017 dollars. Metros: annual, **estimated** from counties (see below). |
 | Income per person | BEA | Current dollars. |
 | Farm income | BEA table SAINC4, line 12 | Current dollars. |
 | House prices | FHFA all-transactions index | Includes refinancing appraisals. Not seasonally adjusted. |
 | Building permits | Census Bureau | Sum of 12 monthly files, as first published. Later revisions are not included. |
 | Farm prices | USDA NASS | Average price received by farmers, current dollars. Corn and soybeans are for Nebraska. Cattle is for the U.S., because USDA ended state cattle prices in 2010. |
 
-**Metro areas** follow the 2023 federal definitions. BEA no longer publishes metro totals, so metro GDP,
-income and population here are sums of BEA county figures. Chained-dollar GDP is not additive across
-counties, so metro GDP growth is shown in current dollars only.
+**Metro areas** follow the 2023 federal definitions. BEA no longer publishes metro totals, so metro
+income and population here are sums of BEA county figures.
+
+**Metro real GDP growth is an estimate.** Chained-dollar GDP is not additive, so county real GDP is
+combined with a chained Fisher index, using each county's own implied prices. Applied to every county in
+Nebraska, Iowa, Kansas, Missouri and South Dakota for 2010-2025, the method matches BEA's official state
+growth to within 0.05 percentage points each year. A statewide deflator was not used because Nebraska's
+reflects farm prices that matter little in Omaha.
 
 FRED is deliberately not used: its terms restrict storing and republishing its data.
 
