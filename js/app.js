@@ -152,7 +152,7 @@ function render() {
   const v = view(state.view), a = v.a, main = document.getElementById('main'), top = scrollY;
   document.querySelectorAll('.controls button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === String(state[b.closest('fieldset').id]))));
   later.length = 0;
-  const price = (k, title, unit, d) => lines({ title, sub: `Price received by Nebraska farmers, dollars per ${unit}`, source: 'nass', series: [{ label: 'Nebraska', color: P, points: pts(`ne.price_${k}`) }], fmt: usd(2), axisFmt: usd(d), unit: '$' });
+  const price = (k, title, unit, d, us) => lines({ title, sub: `Price received by ${us ? 'U.S.' : 'Nebraska'} farmers, dollars per ${unit}`, source: 'nass', series: [{ label: us ? 'United States' : 'Nebraska', color: us ? C : P, points: pts(`${us ? 'us' : 'ne'}.price_${k}`) }], fmt: usd(2), axisFmt: usd(d), unit: '$' });
   main.replaceChildren(
     tiles(v),
     section('Labor market', null, '',
@@ -166,9 +166,9 @@ function render() {
       lines({ title: 'House price growth', sub: 'Change from a year earlier, sales and refinancings', source: 'fhfa', series: pair(v, growth(pts(`${a}.hpi`)), growth(pts('us.hpi'))), fmt: pct, axisFmt: axisPct, unit: '%' }),
       lines({ title: 'New homes authorized', sub: `Housing units permitted in ${v.omaha ? 'the Omaha metro' : 'Nebraska'}, 12-month total, as first published`, source: 'census',
         series: [{ label: 'Single-family', color: P, points: rolling12(pts(`${a}.permits_single`)) }, { label: 'Two or more units', color: C, points: rolling12(pts(`${a}.permits_multi`)) }], fmt: count, unit: 'units' })),
-    section('Agriculture', 'Statewide figures in both views. Prices are not adjusted for inflation.', '',
+    section('Agriculture', 'Statewide figures in both views, except cattle: USDA stopped publishing Nebraska cattle prices after 2010, so the U.S. price is shown. Prices are not adjusted for inflation.', '',
       lines({ title: 'Nebraska farm income', sub: 'Annual, billions of dollars, not adjusted for inflation', source: 'bea', columns: true, series: [{ label: 'Farm income', color: P, points: scale(pts('ne.farm_income_a'), .001) }], fmt: x => `${usd(1)(x)} billion`, axisFmt: x => `${neg(x)}$${+Math.abs(x).toFixed(1)}B`, unit: '$ billions' }),
-      price('corn', 'Corn price', 'bushel', 2), price('soybeans', 'Soybean price', 'bushel', 0), price('cattle', 'Steer and heifer price', 'hundredweight', 0)),
+      price('corn', 'Corn price', 'bushel', 2), price('soybeans', 'Soybean price', 'bushel', 0), price('cattle', 'U.S. steer and heifer price', 'hundredweight', 0, true)),
     peers(v));
   later.forEach(f => f());
   scrollTo(0, top);

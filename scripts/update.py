@@ -42,6 +42,13 @@ def implausible(old, merged, check):
     return f"{last} moved from {a} to {b}" if move > LIMITS[check] else None
 
 
+def stale(period, today):
+    """True if a series has gone so long without a new figure that it may have been discontinued."""
+    year, rest = int(period[:4]), period[5:]
+    month, allowed = (12, 24) if not rest else (int(rest[1]) * 3, 9) if rest[0] == "Q" else (int(rest), 6)
+    return (int(today[:4]) - year) * 12 + int(today[5:7]) - month > allowed
+
+
 def read(path, default):
     return json.loads(path.read_text()) if path.exists() else default
 
@@ -83,6 +90,8 @@ def run(names, config, data_dir, accept=False, today=None):
                 problems.append(f"{k}: held back, {why}")
                 continue
             saved[k] = {"points": merged, "preliminary": [p for p in prelim if p in merged][-3:]}
+        problems += [f"{k}: nothing newer than {max(saved[k]['points'])}, possibly discontinued"
+                     for k in got if k in saved and stale(max(saved[k]["points"]), today)]
         if saved != read(path, {}):
             dump(path, saved)
             entry["changed"] = today

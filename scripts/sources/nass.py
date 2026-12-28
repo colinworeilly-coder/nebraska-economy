@@ -1,4 +1,8 @@
-"""USDA National Agricultural Statistics Service: prices Nebraska farmers receive (key needed)."""
+"""USDA National Agricultural Statistics Service: prices farmers receive (key needed).
+
+Prices are for Nebraska unless a series has "area": "US". USDA ended its state cattle and hog prices
+in 2010, so cattle uses the national price.
+"""
 import json
 import os
 import urllib.parse
@@ -32,8 +36,9 @@ def load(series, start_year, existing):
     for k, s in series.items():
         for desc in s["short_desc"]:
             q = urllib.parse.urlencode({
-                "key": key, "short_desc": desc, "source_desc": "SURVEY", "agg_level_desc": "STATE",
-                "state_alpha": "NE", "freq_desc": "MONTHLY", "domain_desc": "TOTAL",
+                "key": key, "short_desc": desc, "source_desc": "SURVEY",
+                **({"agg_level_desc": "NATIONAL"} if s.get("area") == "US"
+                   else {"agg_level_desc": "STATE", "state_alpha": "NE"}), "freq_desc": "MONTHLY", "domain_desc": "TOTAL",
                 "year__GE": start_year, "format": "JSON"})
             try:
                 raw = fetch(f"https://quickstats.nass.usda.gov/api/api_GET/?{q}", label=f"USDA ({desc})")

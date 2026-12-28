@@ -64,11 +64,17 @@ class Checks(unittest.TestCase):
         self.assertIn("went back", update.implausible({"2025-02": 3}, {"2025-01": 3}, "rate"))
 
 
+    def test_stale(self):
+        for period, old in (("2010-12", True), ("2026-10", False), ("2026-Q3", False), ("2025-Q4", True),
+                            ("2025", False), ("2023", True)):
+            self.assertEqual(update.stale(period, "2026-12-28"), old, period)
+
+
 class Running(unittest.TestCase):
     def go(self, bls_load, bea_load, **kw):
         fake = {"bls": mock.Mock(load=bls_load), "bea": mock.Mock(load=bea_load)}
         with mock.patch.dict(update.SOURCES, fake), mock.patch("builtins.print"):
-            return update.run(["bls", "bea"], CONFIG, self.dir, today="2026-01-01", **kw)
+            return update.run(["bls", "bea"], CONFIG, self.dir, today="2025-06-01", **kw)
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

@@ -19,6 +19,8 @@ Until a key is added, its charts say "Awaiting data" and everything else works.
 - **Yearly:** renew the BLS key when BLS emails you, and replace the secret if the key changes.
 - **If GitHub emails you that a run failed:** open the run and read "Download figures". The page keeps
   showing the last good figures and says which source is behind. A later run often fixes it.
+- **"Possibly discontinued":** a series has had no new figure for a long time (6 months if monthly). Check the
+  agency's site, and replace the series in `config/series.json` if it has ended.
 - **"Held back":** the newest figure moved unusually far, so it was not saved. If the agency's own site
   shows the same figure, run the workflow by hand with the "Save figures that were held back" box ticked.
 
@@ -51,7 +53,7 @@ To run it on your own computer (Python 3.10 or later):
 | Farm income | BEA table SAINC4, line 12 | Current dollars. |
 | House prices | FHFA all-transactions index | Includes refinancing appraisals. Not seasonally adjusted. |
 | Building permits | Census Bureau | Sum of 12 monthly files, as first published. Later revisions are not included. |
-| Farm prices | USDA NASS | Average price received by Nebraska farmers, current dollars. |
+| Farm prices | USDA NASS | Average price received by farmers, current dollars. Corn and soybeans are for Nebraska. Cattle is for the U.S., because USDA ended state cattle prices in 2010. |
 
 **Metro areas** follow the 2023 federal definitions. BEA no longer publishes metro totals, so metro GDP,
 income and population here are sums of BEA county figures. Chained-dollar GDP is not additive across

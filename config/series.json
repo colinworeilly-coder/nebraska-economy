@@ -104,6 +104,6 @@
   "omaha.permits_multi": {"source": "census", "geo": "metro", "place": "36540", "units": "multi", "check": "none"},
   "ne.price_corn": {"source": "nass", "short_desc": ["CORN, GRAIN - PRICE RECEIVED, MEASURED IN $ / BU"], "check": "price"},
   "ne.price_soybeans": {"source": "nass", "short_desc": ["SOYBEANS - PRICE RECEIVED, MEASURED IN $ / BU"], "check": "price"},
-  "ne.price_cattle": {"source": "nass", "short_desc": ["CATTLE, STEERS & HEIFERS, GE 500 LBS - PRICE RECEIVED, MEASURED IN $ / CWT", "CATTLE, GE 500 LBS - PRICE RECEIVED, MEASURED IN $ / CWT"], "check": "price"}
+  "us.price_cattle": {"source": "nass", "area": "US", "short_desc": ["CATTLE, STEERS & HEIFERS, GE 500 LBS - PRICE RECEIVED, MEASURED IN $ / CWT"], "check": "price"}
 }
 }
